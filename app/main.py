@@ -356,7 +356,7 @@ def create_app(settings: Settings = None) -> FastAPI:
                 logger.error("Azure Speech TTS authentication failed (HTTP 401/403)")
                 detail = "Azure Speech rejected the request. Check AZURE_SPEECH_KEY and AZURE_SPEECH_REGION."
             else:
-                logger.error("Azure Speech TTS request failed ({})", type(error).__name__)
+                logger.error("Azure Speech TTS request failed ({}): {}", type(error).__name__, error)
                 detail = "Azure Speech could not generate audio. Check the backend log and verify the speech resource region and voice."
             raise HTTPException(status_code=502, detail=detail) from None
 

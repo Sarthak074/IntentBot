@@ -76,7 +76,7 @@ class PersistentAzureTTS:
             region=self.settings.azure_speech_region,
             settings=AzureTTSService.Settings(
                 voice=self.settings.azure_speech_voice,
-                language=Language.HI_IN,
+                language=Language.EN_IN,
             ),
         )
 
@@ -221,7 +221,7 @@ def _recognize_azure_speech(audio: bytes, settings: Settings) -> str:
             subscription=settings.azure_speech_key,
             region=settings.azure_speech_region,
         )
-    speech_config.speech_recognition_language = Language.HI_IN.value
+    speech_config.speech_recognition_language = Language.EN_IN.value
 
     stream_format = speechsdk.audio.AudioStreamFormat(
         samples_per_second=16000,
@@ -316,7 +316,7 @@ async def _synthesize_with_pipecat(text: str, settings: Settings) -> bytes:
         region=settings.azure_speech_region,
         settings=AzureTTSService.Settings(
             voice=settings.azure_speech_voice,
-            language=Language.HI_IN,
+            language=Language.EN_IN,
         ),
     )
     collector = AudioCollector()
@@ -516,7 +516,7 @@ class StreamingAzureTTS:
             region=self.settings.azure_speech_region,
             settings=AzureTTSService.Settings(
                 voice=self.settings.azure_speech_voice,
-                language=Language.HI_IN,
+                language=Language.EN_IN,
             ),
             sample_rate=24000,
         )

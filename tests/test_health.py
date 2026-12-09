@@ -441,7 +441,7 @@ def test_azure_speech_uses_pipecat_tts_and_region(monkeypatch) -> None:
     assert response.headers["content-type"].startswith("audio/wav")
     assert calls["tts"]["api_key"] == "speech-platform-key"
     assert calls["tts"]["region"] == "eastus"
-    assert calls["tts"]["settings"].voice == "hi-IN-SwaraNeural"
+    assert calls["tts"]["settings"].voice == "en-IN-Diya:DragonHDLatestNeural"
     with wave.open(BytesIO(response.content), "rb") as wav_file:
         assert wav_file.getframerate() == 24000
         assert wav_file.getnchannels() == 1
@@ -550,7 +550,7 @@ def test_azure_speech_endpoint_tts_uses_sdk_and_mp3(monkeypatch) -> None:
         "subscription": "speech-test-key",
         "endpoint": "wss://speech-resource.cognitiveservices.azure.com",
     }
-    assert calls["voice"] == "hi-IN-SwaraNeural"
+    assert calls["voice"] == "en-IN-Diya:DragonHDLatestNeural"
     assert calls["format"] == "mp3"
     assert calls["text"] == "नमस्ते"
     assert calls["synthesizer"]["audio_config"] is None

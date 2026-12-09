@@ -566,7 +566,16 @@ export default function App() {
       body: JSON.stringify({ text }),
     });
     if (!response.ok) {
-      throw new Error("The backup speech service could not generate audio.");
+      let detail = "The backup speech service could not generate audio.";
+      try {
+        const payload = await response.json();
+        if (typeof payload.detail === "string" && payload.detail.trim()) {
+          detail = payload.detail;
+        }
+      } catch {
+        // Keep the generic message when the server does not return JSON.
+      }
+      throw new Error(detail);
     }
 
     const audio = await context.decodeAudioData(await response.arrayBuffer());
